@@ -4,7 +4,6 @@ Source of truth for visuals: the Penpot file. Pages: "00 Foundations"; "01 v1. C
 
 - `tokens.json`: design tokens (colour, type, spacing, radius, layout).
 - `penpot-tokens.json`: the same tokens in the format Penpot imports.
-- `assets/Figma/tokens-studio.json`: Tokens Studio export.
 - `README.md`: content and visual foundations.
 - `figma-build-guide.md`: layout of the Home page, block by block (written for Figma, valid for Penpot).
 - `components/<Name>/xl.png`, `lg.png`, `md.png`, `base.png`: reference exports of each block from Penpot at 1280, 1024, 768 and 390 wide. Linked from the build issues in `jlp-website`. Re-export them when the layout changes.
