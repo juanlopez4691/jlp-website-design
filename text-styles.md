@@ -1,8 +1,8 @@
 # Text styles
 
 The text styles of the design, by group. They match the text on the Penpot
-boards and the site. Penpot's own library text styles are out of date and no
-text uses them, so this file is the reference. Sizes and tracking that change
+boards and the site. Penpot has no library text styles: each text on the boards
+carries its own values, so this file is the reference. Sizes and tracking that change
 per breakpoint also have `font.size.*` and `font.tracking.*` tokens in
 `tokens.json`. Line heights are in pixels.
 
