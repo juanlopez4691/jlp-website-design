@@ -2,8 +2,7 @@
 
 Source of truth for visuals: the Penpot file. Pages: "00 Foundations"; "01 v1. Components" (the root components, including the blocks that V2 reuses as they are, with an `lg` variant); "02 v1. Home" (the previous Home, for reference); "03 Content"; "04 v2. Components" (the components of the current design, in the asset folder `V2`); "05 v2. Home" (the current Home: boards `Home V2 / xl 1280`, `lg 1024`, `md 768` and `base 390`, each a stack of block instances). V2 is the design to implement. This repo is the written copy of it, kept apart from the code repo (`jlp-website`).
 
-- `tokens.json`: design tokens (colour, type, spacing, radius, layout).
-- `penpot-tokens.json`: the same tokens in the format Penpot imports.
+- `tokens.json`: the design tokens of the Penpot file, exported by `scripts/export-tokens.js` in the format Penpot imports.
 - `README.md`: content and visual foundations.
 - `text-styles.md`: the text styles, by group.
 - `home-layout.md`: layout of the Home page, block by block.
@@ -11,4 +10,4 @@ Source of truth for visuals: the Penpot file. Pages: "00 Foundations"; "01 v1. C
 - `prototypes/mobile-sliders/`: working HTML prototype of the phone sliders and the experience timeline, and `HANDOVER.md`, the brief to build them.
 - `components/<Name>/README.md`: spec per component. `preview.html` is a live example and expects the CSS variables from `tokens.json`.
 
-Keep Penpot and these files in sync by hand when a token changes.
+After a token changes in Penpot, run `scripts/export-tokens.js` (see its first lines) and commit `tokens.json`.
