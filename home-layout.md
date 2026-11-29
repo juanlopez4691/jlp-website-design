@@ -1,4 +1,4 @@
-# Figma build guide
+# Home layout
 
 Design at 1280px wide, desktop first, with three more frames: 1024 (`lg`), 768 (`md`) and 390 (`base`). Each block is a full-width frame with vertical auto layout; inside it a 1152px container (fixed width, centred, 64px side padding at 1280; 960 and 32 at lg). The current Home is the page "05 v2. Home" (boards `Home V2 / xl 1280`, `Home V2 / lg 1024`, `Home V2 / md 768`, `Home V2 / base 390`). Page order: header, hero, facts, Services, quote, Selected work, Recommendations, How I work, Experience, Stack, Contact, footer.
 
