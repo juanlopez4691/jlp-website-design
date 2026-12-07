@@ -7,7 +7,6 @@ Source of truth for visuals: the Penpot file. Pages: "00 Foundations"; "01 v1. C
 - `text-styles.md`: the text styles, by group.
 - `home-layout.md`: layout of the Home page, block by block.
 - `components/<Name>/xl.png`, `lg.png`, `md.png`, `base.png`: reference exports of each block from Penpot at 1280, 1024, 768 and 390 wide. Linked from the build issues in `jlp-website`. Re-export them when the layout changes.
-- `prototypes/mobile-sliders/`: working HTML prototype of the phone sliders and the experience timeline, and `HANDOVER.md`, the brief to build them.
 - `components/<Name>/README.md`: spec per component. `preview.html` is a live example and expects the CSS variables from `tokens.json`.
 
 After a token changes in Penpot, run `scripts/export-tokens.js` (see its first lines) and commit `tokens.json`.
