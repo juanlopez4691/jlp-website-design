@@ -27,4 +27,4 @@ Shared by the four blocks, below `md` (768). From `md` up the blocks are the gri
 | 620 to 679 | 2 columns, 2 dots | 1 card, 4 / 3 / 4 dots | 1 job, 5 dots |
 | 680 to 767 | 2 columns, 2 dots | 2 cards, 3 / 2 / 3 dots | 2 jobs, 4 dots |
 
-There is no Penpot frame between 390 and 768. The prototype in `prototypes/mobile-sliders/` is the reference for that range.
+There is no Penpot frame between 390 and 768.
