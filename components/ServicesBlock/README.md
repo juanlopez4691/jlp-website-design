@@ -1,1 +1,15 @@
-Mint block with a `section-header` ("Services", "How I can help") and six `service-card`s. Desktop: three columns of 368, gap 24. lg: three columns of 304, rows 245 and 221 (cards in a row share the tallest height), 767 tall. Tablet: two columns of 340. Below `md`: a slider of two rows and three columns (first row WordPress, Laravel and Statamic, Migrations; second row Performance, APIs and integrations, Maintenance and support, so no equal colours touch), gap 20 across and 24 down, with `slider-dots` (on-light, 3 at 390) 16 below. One column in view up to 619, two from 620; the behaviour is in `components/SliderDots/README.md`. 756 tall at 390. The previous `services-block` (root, no folder) is V1. Penpot name `V2 / services-block`, variants `Breakpoint` xl, lg, md, base.
+Mint block with a `V3 / section-header` ("How I can help"), six `V3 / service-card`s and the section arrow (root `arrow`) on top. Padding 80 (64 on phones); 48 (`space-12`) from header to cards; grid gap 24 (`space-6`). No card has a fixed height; cards in a row share the height of the tallest.
+
+| Breakpoint | Cards | Height |
+|---|---|---|
+| 2xl | three columns of 411 | 647 |
+| xl | three columns of 368 | 701 |
+| lg | three columns of 304 | 746 |
+| md | two columns of 340 | 931 |
+| base | slider | 731 |
+
+Order and colour: WordPress (saffron), Laravel and Statamic (coral), Migrations (teal), Performance (teal), APIs and integrations (saffron), Maintenance and support (coral).
+
+Below `md` the cards are a slider of two rows, filled column by column (WordPress over Laravel and Statamic, then Migrations over Performance, then APIs and integrations over Maintenance and support), gap 20 across and down, each row as tall as its tallest card, with `V2 / slider-dots` (on-light, 3 at 390) 16 below. One column in view up to 619, two from 620; the behaviour is in `components/SliderDots/README.md`.
+
+Penpot name `V3 / services-block` (asset folder `V3`), variants `Breakpoint` 2xl, xl, lg, md, base.

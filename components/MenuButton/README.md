@@ -1,6 +1,10 @@
-Phone menu button, 44 x 44 (the touch target), at the right of the header, with "ES / EN" on the left. Two states, both built from 24 x 2px bars in `text.on-light` (navy), centred in the 44px box (Astro: `size-11` with `-m-2.5`, so the header keeps its 32px padding and its 88px height):
+Menu button below `lg` (1024px), at the right of the header after "ES / EN". 48 x 48 touch target with a 32px icon and -8px margins (Astro: `size-12 -m-2`), so the header keeps its 73px height. Bars are 32 x 2.7 in `text.on-light`.
 
-- `menu-button`: three bars (hamburger), at y 14, 21 and 28. Closed menu.
-- `menu-button-close`: two bars rotated 45 and -45 degrees (X). Open menu.
+- `menu`: three bars (hamburger). In the header.
+- `close`: two bars crossed (X). In the open menu, in the same place and at the same size, so nothing moves.
 
-It only exists below `lg` (1024px); from `lg` up the eight nav links show instead. Astro: a `<button>` with `aria-expanded` and an accessible label ("Open menu" / "Close menu"), the bars as one inline SVG that swaps state. The open menu is a full-screen saffron (`surface.hero`) panel: the same header ("ES / EN" on the left, close button on the right), then the eight links in `h3-service` with 24px gaps.
+From `lg` up it is replaced by `nav-menu` in the header and the "Close" button in the menu (see `Button`).
+
+Astro: a `<button>` with the bars as inline SVG. The one in the header has `aria-expanded` and the label "Open menu" ("Abrir menú"). The one in the menu is named "Close" ("Cerrar") for screen readers. Behaviour of the menu: see `MenuPanel`.
+
+Penpot name `V3 / menu-button`, variants `State` menu, close.

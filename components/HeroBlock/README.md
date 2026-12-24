@@ -1,9 +1,29 @@
-Saffron block (`surface.hero`). Text column, top to bottom: availability `pill` ("Open to freelance, contract and full-time work"; on phones "Open to freelance and full-time work", full width), tagline "Hello, I'm Joan López. Senior web developer." (Familjen Grotesk 20/1.25 bold, `font.size.text-xl`), `h1` (Familjen Grotesk bold, line height 0.9: `font.size.hero` 80 at xl, `font.size.hero-md` 72 from 640 (`sm`) up to xl, `font.size.hero-base` 56 below 640, with `font.tracking.hero` -2, `hero-md` -1.8 and `hero-base` -1.4), role "with WordPress, WooCommerce, Laravel and Statamic." (24/1.25 bold), `lead` (`body-lg`: 18/1.5) and two buttons (side by side, gap 16; stacked at full width on phones).
+Saffron block (`surface.hero`). Text column, top to bottom: `h1` (Familjen Grotesk bold, line height 0.9), role "with WordPress, WooCommerce, Laravel and Statamic." (24/1.25 bold, `text-2xl`), `lead` (18/1.5, opens with "I'm a senior web developer."), two buttons (root `button primary/default` and `button secondary/default`, gap 16 `space-4`) and the availability, a plain sentence (16px, weight 600): "Open to freelance, contract and full-time work." ("Open to freelance and full-time work." below `md`).
 
-Padding 24 on top at every breakpoint (`space-6`), 80 at the bottom (64 on phones). The column gap is 20 in Penpot (`gap-8` in CSS), because the site trims text boxes to cap height and baseline and Penpot cannot, so Penpot gaps are slightly smaller.
+`h1` size and tracking:
 
-xl: column 464, 32 gap, and the blacksmith woodcut filling the rest (656 wide), as tall as the column and cropped to cover. lg: column 464 and the woodcut 464 wide, cropped. md: no image, one column 560 wide, centred. base: no image, column 326. Heights on the site, with the English copy: xl 666, lg 646, md 619, base 737. The Penpot boards are a few px off (671, 650, 623, 735) because Penpot cannot trim the text boxes.
+| Screen | Size | Tracking |
+|---|---|---|
+| from 1280 (xl, 2xl) | 96 `font.size.h1` | -2.4 `font.tracking.h1` |
+| 640 to 1279 | 72 `font.size.hero-md` | -1.8 `font.tracking.hero-md` |
+| below 640 | 56 `font.size.hero-base` | -1.4 `font.tracking.hero-base` |
 
-Claim animation. The `h1` reads "I forge" plus a two-line sentence that cycles through four: "solid web solutions" (default), "web apps that scale", "web shops that sell", "performant websites", then back to the first. Each holds 2 s, then the next decodes in 700 ms: characters turn from random glyphs (a to z and symbols, redrawn every 45 ms) into the final letters, roughly left to right with a little jitter. Spaces never scramble. A scrambled glyph is never wider than the letter it hides, so lines never reflow; every sentence is exactly two lines after "I forge", and the `h1` reserves the height of the tallest. Claim lines never wrap, so each line of a new sentence must fit 296 wide at 56 (a 360 phone). It pauses while off screen or while the tab is hidden (the current sentence shows settled). With `prefers-reduced-motion` there is no cycling and only the first sentence shows. Screen readers always read "I forge solid web solutions" (the animated text is `aria-hidden`). Penpot shows this on the board `spec / hero claim animation`, next to the variants.
+The buttons stack from 768 to 1023 (to fit the narrower column) and below 640 (at full width). Elsewhere they sit side by side.
 
-The previous `hero-block` (root, no folder) is V1; it uses the `h1` style (`font.size.h1` 96). Penpot name `V2 / hero-block` (asset folder `V2`, see the build guide), variants `Breakpoint` xl, lg, md, base. The image is rendered only from `lg`.
+| Breakpoint | Text column | Woodcut | Height |
+|---|---|---|---|
+| 2xl | 592 | 635 x 505, ends at the container edge | 631 |
+| xl | 520 | 656 wide, bleeds off the right edge | 661 |
+| lg | 520 | 432 wide, bleeds | 604 |
+| md | 384 | 312 wide, bleeds | 695 |
+| base | 326 | none | 679 |
+
+The gap between column and woodcut is 40 (53 at 2xl, where the whole woodcut is narrower than its 648 box). The column is measured from the container's left edge, so the gap does not change with the width of the screen. The headline's capitals and the top of the woodcut start on the same line, 48 below the header (32 below 640). Bottom padding is 80 (64 below 768).
+
+The woodcut is a blacksmith. Up to 1535 it ends on the last text line's baseline and bleeds off the right edge of the screen, cropped to cover. Below 1280 the crop favours the right side to keep the blacksmith in frame (`object-position: 75% 45%`, 72% below 1024). From 1536 it ends at the container's right edge and shows whole (`object-fit: contain`, `object-position: right top`), level with the header button. It shows from `md`: the blank source that stops the download on phones switches at `md`.
+
+The site trims text boxes to cap height and baseline (`text-box: trim-both cap alphabetic`) and uses a column gap of 32. Penpot cannot trim, so it has no column gap: each item has a top margin of 18 to 26 instead. Do not trim the `h1`: Safari on iOS then overlaps the headline's lines. Keep `-mt-[0.2em] -mb-[0.05em] [text-box:normal]!`.
+
+Claim animation. The `h1` reads "I forge" plus a two-line sentence that cycles through four: "solid web solutions" (default), "web apps that scale", "web shops that sell", "performant websites", then back to the first. Each holds 2 s, then the next decodes in 700 ms: characters turn from random glyphs (a to z and symbols, redrawn every 45 ms) into the final letters, roughly left to right with a little jitter. Spaces never scramble. A scrambled glyph is never wider than the letter it hides, so lines never reflow; every sentence is exactly two lines after "I forge", and the `h1` reserves the height of the tallest. Claim lines never wrap, so each line of a new sentence must fit 296 wide at 56 (a 360 phone). It pauses while off screen or while the tab is hidden (the current sentence shows settled). With `prefers-reduced-motion` there is no cycling and only the first sentence shows. Screen readers always read "I forge solid web solutions" (the animated text is `aria-hidden`). Penpot shows this on the board `spec / hero claim animation`, page "04 v2. Components".
+
+Penpot name `V3 / hero-block` (asset folder `V3`), variants `Breakpoint` 2xl, xl, lg, md, base.
