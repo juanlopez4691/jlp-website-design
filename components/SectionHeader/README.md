@@ -1,5 +1,11 @@
-Header that opens every block except the hero, facts, quote and footer: the eyebrow (`tag` style, uppercase) stacked directly over the title (`h2`, 60/1/-1.5), no gap between them, 1152 wide (the container). Used by services, work, recommendations, how I work, experience, stack and contact. In Penpot the contact block builds its heading from an `eyebrow` instance and the title text instead; in Astro it uses `SectionHeader` with the title limited to 620 wide at xl and 496 at lg and md.
+The `h2` that opens every block except the hero, facts, quote and footer. Title only, as wide as the container, line height 1, tracking -0.025em. Used by services, work, recommendations, how I work, experience and stack. In Penpot the contact block draws its own title text; in Astro it uses `SectionHeader` with the title limited to 620 wide at xl and 496 at lg and md.
 
-Colours: both texts use the block's text token, `text.on-light` (navy) on light blocks and `text.on-dark` (mint) on dark ones (work, stack). The eyebrow and the title never repeat the same words. The 16 px between the header and the content comes from the block's gap, not from the component.
+| Variant | Size | Tracking | Height, one line |
+|---|---|---|---|
+| `xl` (also 2xl) | 60 `font.size.h2` | -1.5 | 60 |
+| `md` (also lg) | 48 `font.size.h2-md` | -1.2 | 48 |
+| `base` | 36 `font.size.h2-base` | -0.9 | 36 |
 
-Variants: `Breakpoint` xl, md, base (the title steps down from 60 to 48 and 36; lg blocks use the `md` variant, with the matching tracking) and `Tone` on-light or on-dark (title and eyebrow colours). Penpot: component `section-header` (nested `eyebrow` instance plus the title text). Astro: `<SectionHeader eyebrow="..." title="..." />`, text colour inherited from the block.
+Colour is the block's text token: `text.on-light` on light blocks, `text.on-dark` on dark ones (work, stack). The space between the header and the content belongs to the block.
+
+Penpot name `V3 / section-header`, variants `Breakpoint` xl, md, base and `Tone` on-light, on-dark. Astro: `<SectionHeader title="..." />`, text colour inherited from the block.
