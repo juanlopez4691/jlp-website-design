@@ -85,32 +85,32 @@ Figtree unless a style says otherwise.
 
 ## Content
 
-Figtree unless a style says otherwise. Blog, case studies, legal pages. Tailwind default sizes only; sizes step at md (768px). Headings use the display family. Body 18px.
+Figtree unless a style says otherwise. Blog, case studies, legal pages. Tailwind default sizes only; sizes step at xl (1280px). Headings use the display family. Body 18px.
 
 | Style | Size | Line height | Weight | Tracking | Use |
 | --- | --- | --- | --- | --- | --- |
-| `h1` | 48px | 60px | 700 | -1.2px | Familjen Grotesk. Article title. text-4xl md:text-5xl leading-tight tracking-tight. 36px on mobile. |
-| `h2` | 36px | 45px | 700 | -0.9px | Familjen Grotesk. text-3xl md:text-4xl leading-tight tracking-tight. 30px on mobile. |
-| `h3` | 30px | 37.5px | 700 | -0.75px | Familjen Grotesk. text-2xl md:text-3xl leading-tight tracking-tight. 24px on mobile. |
-| `h4` | 24px | 33px | 700 | 0 | Familjen Grotesk. text-xl md:text-2xl leading-snug. 20px on mobile. |
-| `h5` | 20px | 27.5px | 700 | 0 | Familjen Grotesk. text-xl leading-snug. Same on mobile. |
-| `h6` | 18px | 24.75px | 700 | 0 | Familjen Grotesk. text-lg leading-snug. Same on mobile. |
-| `lead` | 24px | 36px | 400 | 0 | Intro paragraph. text-xl md:text-2xl leading-normal. 20px on mobile. |
-| `body` | 18px | 29.25px | 400 | 0 | Long text. text-lg leading-relaxed, max-w-prose (65ch). |
+| `h1` | 48px | 60px | 700 | -1.2px | Familjen Grotesk. Article title. text-4xl xl:text-5xl leading-tight tracking-tight. 36px below xl. |
+| `h2` | 36px | 45px | 700 | -0.9px | Familjen Grotesk. text-3xl xl:text-4xl leading-tight tracking-tight. 30px below xl. |
+| `h3` | 30px | 37.5px | 700 | -0.75px | Familjen Grotesk. text-2xl xl:text-3xl leading-tight xl:tracking-tight. 24px below xl. |
+| `h4` | 24px | 33px | 700 | 0 | Familjen Grotesk. text-xl xl:text-2xl leading-snug. 20px below xl. |
+| `h5` | 20px | 27.5px | 700 | 0 | Familjen Grotesk. text-xl leading-snug. Same at every size. |
+| `h6` | 18px | 24.75px | 700 | 0 | Familjen Grotesk. text-lg leading-snug. Same at every size. |
+| `lead` | 24px | 36px | 400 | 0 | Intro paragraph. text-xl xl:text-2xl leading-normal. 20px below xl. Proposal: not in Penpot or on the site yet. |
+| `body` | 18px | 27px | 400 | 0 | Long text. text-lg leading-normal, max-w-prose (65ch). |
 | `small` | 14px | 21px | 400 | 0 | Captions, footnotes, meta. text-sm leading-normal. |
-| `blockquote` | 24px | 33px | 400 | 0 | Figtree 400. text-xl md:text-2xl leading-snug font-normal. 20px on mobile. border-l-4 border-saffron pl-6. |
-| `code` | 16px | 24px | 400 | 0 | undefined. Inline code. font-mono text-base. |
-| `code-block` | 14px | 22.75px | 400 | 0 | undefined. Code block. font-mono text-sm leading-relaxed. |
+| `blockquote` | 24px | 33px | 300 | 0 | Figtree 300. text-xl xl:text-2xl leading-snug font-light. 20px below xl. border-l-4 border-saffron bg-white p-4. |
+| `code` | 18px | 27px | 400 | 0 | System monospace. Inline code. font-mono, same size as the text around it. |
+| `code-block` | 14px | 21px | 400 | 0 | System monospace. Code block. font-mono text-sm leading-normal. |
 
 ## Content mobile
 
-Figtree unless a style says otherwise. Sizes below md for the Content styles that shrink.
+Figtree unless a style says otherwise. Sizes below xl for the Content styles that shrink, so tablets use them too.
 
 | Style | Size | Line height | Weight | Tracking | Use |
 | --- | --- | --- | --- | --- | --- |
-| `h1` | 36px | 45px | 700 | -0.9px | Familjen Grotesk. Below md. |
-| `h2` | 30px | 37.5px | 700 | -0.75px | Familjen Grotesk. Below md. |
-| `h3` | 24px | 33px | 700 | 0 | Familjen Grotesk. Below md. |
-| `h4` | 20px | 27.5px | 700 | 0 | Familjen Grotesk. Below md. |
-| `lead` | 20px | 30px | 400 | 0 | Below md. |
-| `blockquote` | 20px | 27.5px | 400 | 0 | Below md. |
+| `h1` | 36px | 45px | 700 | -0.9px | Familjen Grotesk. Below xl. |
+| `h2` | 30px | 37.5px | 700 | -0.75px | Familjen Grotesk. Below xl. |
+| `h3` | 24px | 30px | 700 | 0 | Familjen Grotesk. Below xl. |
+| `h4` | 20px | 27.5px | 700 | 0 | Familjen Grotesk. Below xl. |
+| `lead` | 20px | 30px | 400 | 0 | Below xl. |
+| `blockquote` | 20px | 27.5px | 300 | 0 | Below xl. |
