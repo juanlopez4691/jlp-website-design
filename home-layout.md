@@ -1,104 +1,111 @@
 # Home layout
 
-Design at 1280px wide, desktop first, with three more frames: 1024 (`lg`), 768 (`md`) and 390 (`base`). Each block is a full-width frame with vertical auto layout; inside it a 1152px container (fixed width, centred, 64px side padding at 1280; 960 and 32 at lg). The current Home is the page "05 v2. Home" (boards `Home V2 / xl 1280`, `Home V2 / lg 1024`, `Home V2 / md 768`, `Home V2 / base 390`). Page order: header, hero, facts, Services, quote, Selected work, Recommendations, How I work, Experience, Stack, Contact, footer.
+Five frames, desktop first. The current Home is the page "07 v3. Home". Page order: header, hero, facts, Services, quote, Selected work, Recommendations, How I work, Experience, Stack, Contact, footer.
 
-Section headers (all blocks except hero, facts and quote) are the `section-header` component (1152 wide): eyebrow (`eyebrow`, 21px), then `h2` with no gap between them, 16px before the content, plus 32px of top padding on the content grid. Block vertical padding 80.
+| Board | Breakpoint | Container | Side padding | Height |
+| --- | --- | --- | --- | --- |
+| `Home V3 / 2xl 1536` | `2xl` | 1280 | 128 | 8552 |
+| `Home V3 / xl 1280` | `xl` | 1152 | 64 | 8836 |
+| `Home V3 / lg 1024` | `lg` | 960 | 32 | 9183 |
+| `Home V3 / md 768` | `md` | 704 | 32 | 10826 |
+| `Home V3 / base 390` | `base` | 326 | 32 | 10906 |
+
+Next to them, the open menu: `Menu / xl 1280 (open)`, `Menu / md 768 (open)` and `Menu / base 390 (open)`. Nothing grows past `2xl`: wider screens only get wider side margins.
+
+This page covers how the blocks fit together and what changes per breakpoint. Each block has its full spec in `components/<Name>/README.md`.
 
 ## Block structure and surfaces
-Every block is the same shell: full-width frame (1280), vertical auto layout, 80px padding top and bottom (`space-20`; the header, facts and footer use 32), one 1152px `container` inside, and the Section arrow as an absolute child. The fill is bound to a `surface.*` token, never a raw colour: `surface.hero` (saffron: header, hero, recommendations), `surface.stack` (navy: facts, stack, footer), `surface.ground` (mint: services, experience), `surface.quote` (coral: quote), `surface.how` (coral: how I work), `surface.work` (teal: work, contact). Each block is a component (see Components below), and a Home board is a stack of block instances. The shell shared by all blocks is not a component of its own, because Penpot has no slots; in Astro it is one `Block` wrapper with a `surface` prop and a slot that each block component uses.
+Every block is the same shell: full-width vertical auto layout, 80px padding top and bottom (`space-20`; 64, `space-16`, on phones), one centred `container` inside, and the Section arrow as an absolute child. The facts stripe uses 40 (`space-10`), the footer 32 (`space-8`) and the header 16 (`space-4`); the hero has its own (see Hero). The fill is bound to a `surface.*` token, never a raw colour: `surface.hero` (saffron: header, menu panel, hero, recommendations), `surface.stack` (navy: facts, stack), `surface.ground` (mint: services, experience), `surface.quote` (coral: quote), `surface.how` (coral: how I work), `surface.work` (teal: work, contact), `surface.footer` (ink: footer). Each block is a component and a Home board is a stack of block instances. The shell is not a component of its own, because Penpot has no slots; in Astro it is one `Block` wrapper with a `surface` prop and a slot that each block component uses.
 
-**Layer structure and names.** Top-level boards are named `Home V2 / <breakpoint> <width>`; inside, every block instance is named `block / <name>` (header, hero, facts, services, quote, work, recommendations, how, experience, stack, contact, footer). The `container` holds the content directly (a row or a column), with no extra wrapper of the same size. Grids are named `<content> grid` (`services grid`, `work grid`, `more work grid`, `quotes grid`, `steps grid`, `principles grid`, `stack grid`) and the experience list is `jobs list`. Text layers carry their role (`h1`, `role`, `tagline`, `lead`, `title`, `address`, `note`, `copyright`), arrows are `arrow / from <previous block>`, and background images are named for where they sit (`hero image`, `contact image`). Component names are flat kebab-case (`nav-link`, `nav-lang`, `tick`). Versions live in Penpot asset folders: the components of the V2 design are in the folder `V2` (component path, e.g. `V2 / hero-block`) with the same names as before, so the previous version (the component at the root, no folder) keeps working. Components that did not change stay at the root and are reused as they are. A future version would use a `V3` folder. Tech stack groups are plain boards named `stack / <name>`, not components, because a component copy cannot change its number of chips. Boards that hold a heading with tight leading (h1, h2, mail) do not clip their content, so descenders are never cut; only the blocks clip. Each block has a text label named `label / <component>` outside the boards (left of each Home board, above each variant set on the Components page) so a block can be referenced by name; labels are not part of the design. Hidden layers are only used on purpose: the author photo on tablet and phone, and chips or lines that a given card does not show.
+**Section headers.** Services, work, recommendations, how I work, experience and stack open with `V3 / section-header`: the `h2` alone, with no label above it. The content starts 48 below the title. How I work is the exception: the steps box starts 22 below, because the digits start about 26 into it, so they also read 48 below the title. Contact draws its title inside the block.
+
+**Layer names.** Inside a board, every block instance is named `block / <name>` (hero, facts, services, quote, work, recommendations, how, experience, stack, contact), plus `header` and `footer`. The `container` holds the content directly. Text layers carry their role (`h1`, `role`, `lead`, `title`, `address`, `note`, `copyright`) and arrows are `arrow / from <previous block>`. Tech stack groups are plain boards named `stack / <name>`, not components, because a component copy cannot change its number of chips. Boards that hold a heading with tight leading do not clip their content, so descenders are never cut; only the blocks clip. Each block has a text label named `label / <component>` outside the boards, so it can be referenced by name; labels are not part of the design. Hidden layers are only used on purpose, for chips or lines that a given card does not show.
+
+**Card heights.** No card has a fixed height: it follows its content, and every card in a row, grid or slider, is as tall as the tallest one. How to keep that in Penpot after a copy change is in the README, under "What Penpot cannot draw".
 
 ## Components
-The pages "01 v1. Components" (root components) and "04 v2. Components" (folder `V2`) have three levels, from small to large (Atomic Design): `Atoms`, `Molecules` and `Blocks`. Each component has its own section with a title, in the order it first appears on Home, and every variant set sits in one container.
+"06 v3. Components" holds the V3 set, in the asset folder `V3`:
 
-- **Atoms** are single elements with no structure of their own: `brand`, `nav-link`, `nav-lang`, `menu-button` (and `menu-button-close`), `button`, `pill`, `eyebrow`, `tick`, `arrow` (the section arrow) and `icon-external-link`. V2 adds `step-arrow` and `slider-dots`.
-- **Molecules** are small groups of atoms with one job: `fact`, `section-header`, `service-card`, `work-card`, `quote`, `step`, `principle` and `job-row`. They hold content only. The coloured box around a work card or a quote (fill or border, radius, padding) belongs to the block that uses it, so the same content can be reused on another surface. V2 adds `figure` and `work-card-featured`, and has its own `fact`, `step` and `work-card`.
-- **Blocks** are the organisms, one per block of the page: `header`, `hero-block`, `facts-block`, `services-block`, `quote-block`, `work-block`, `recommendations-block`, `how-block`, `experience-block`, `stack-block`, `contact-block` and `footer`. A Home board is a stack of block instances.
+- **Atoms:** `brand`, `nav-menu`, `menu-button`, `button-small`, `button-close`, `external-link`.
+- **Molecules:** `section-header`, `fact`, `service-card`, `work-card`, `work-card-featured`, `quote`, `job-row`. They hold content only. The box around a work card or a quote (fill or border, radius, padding) belongs to the block that uses it, so the same content can sit on another surface.
+- **Blocks:** `header`, `menu-panel`, `hero-block`, `facts-block`, `services-block`, `quote-block`, `work-block`, `recommendations-block`, `how-block`, `experience-block`, `stack-block`, `contact-block` and `footer`.
 
-The V2 set (page "04 v2. Components", asset folder `V2`) is `hero-block`, `facts-block`, `services-block`, `work-block`, `recommendations-block`, `how-block`, `experience-block`, `job-row`, `slider-dots`, `fact`, `figure`, `step`, `step-arrow`, `work-card` and `work-card-featured`. It reuses the root `section-header`, `eyebrow`, `pill`, `button`, `principle` and `arrow`. Every block, root or V2, has `Breakpoint` xl, lg, md and base. The Home (page "05 v2. Home", four boards) is built only from block instances: root `header`, V2 `hero-block`, V2 `facts-block`, V2 `services-block`, root `quote-block`, V2 `work-block`, V2 `recommendations-block`, V2 `how-block`, V2 `experience-block`, root `stack-block`, root `contact-block`, root `footer`. The page "02 v1. Home" and the root blocks that V2 replaced (for example the `hero-block` without folder) are the previous version (V1), kept for reference only.
+The V3 blocks reuse some older components as they are, so those stay in the file: from the root, `button`, `pill`, `nav-link`, `nav-lang`, `principle`, `arrow` (the Section arrow) and `icon-external-link` (page "01 v1. Components"); from the folder `V2`, `figure`, `step`, `step-arrow` and `slider-dots` (page "04 v2. Components"). A future version would use a `V4` folder.
 
-Variant properties follow the design. `Breakpoint` (`xl`, `lg`, `md`, `base`; `lg` is 1024, with a 960 container and 32px side padding) exists where the look or the layout changes with the screen: every block, `fact`, `principle`, `job-row` (root; phones use `V2 / job-row`), `section-header` (title size) and `quote` (title size). Components that only change width have no `Breakpoint`: the block sets their width. Colour or kind variants use `Style`, `Tone`, `Type`, `Color` or `Position`: `quote` (`Style` featured or regular), `work-card` (`Type` primary or secondary), `section-header` (`Tone` on-light or on-dark), `button`, `pill`, `eyebrow`, `brand`, `service-card` and `job-row`. Variants that only show on a dark surface are repeated in a dark row below the set. The V2 `fact` and `figure` have no `Breakpoint`. Each component maps to one Astro component of the same name in PascalCase (`HeroBlock`, `SectionHeader`, `Quote`), so the Home page is a list of block components. Text trim: the site trims text boxes to cap height and baseline (`text-box: trim-both cap alphabetic`); Penpot cannot, so Penpot gaps are slightly smaller than the CSS gaps (hero column gap 20 for `gap-8`). Text overrides on an instance are the page content (the component defaults may still hold older copy); structure only changes in the main component.
+Every block has a `Breakpoint` property with `2xl`, `xl`, `lg`, `md` and `base`, except `menu-panel`, which has `xl`, `md` and `base`. Smaller components only have it where the look changes with the screen; the rest take their width from the block. Colour or kind variants use `Style`, `Tone`, `Type`, `Color`, `Layout`, `Position` or `State`. Each component maps to one Astro component of the same name in PascalCase (`HeroBlock`, `SectionHeader`, `Quote`), so the Home page is a list of block components. Text overrides on an instance are the page content (the component defaults may hold other copy); structure only changes in the main component.
 
 ## Section arrow
-A pointed arrow (96 x 40, concave quarter-ellipse sides) hangs from the top edge of a block, centred, in the colour of the block above, so it reads as the previous block pointing into the next. Used on every block that follows a block of a different colour except the facts stripe and the footer. Absolute positioned, so it does not move the content.
+A pointed arrow (96 x 40, concave quarter-ellipse sides) hangs from the top edge of a block, centred, in the colour of the block above, so it reads as the previous block pointing into the next. Used on every block that follows a block of a different colour, except the facts stripe and the footer. Absolute positioned, so it does not move the content.
 
-## Header (own saffron block, above the hero)
-A separate full-width block, not part of the hero. Saffron fill (`surface.hero`), 32px padding top and bottom, nav vertically centred, same 1152px container. Eight nav links (`nav`, 32px gaps) on the left from `lg` (1024): Home, Services, Work, Recommendations, Process, Experience, Stack, Contact. `nav-lang` on the right: "ES / EN", the current language underlined (variant `Lang` en or es). Below `lg` the menu button replaces the links.
+## Header and menu (saffron)
+A separate full-width block above the hero, 72px plus a 1px border line that only shows once the page has scrolled. From `lg`: `brand` (the JL mark and "Joan López"), then "On this page" (`nav-menu`) and Blog on the left; `nav-lang` and "Let's talk" (`button-small`) on the right. Below `lg`: `brand` on the left (only the mark on phones), `nav-lang` and `menu-button` on the right.
+
+"On this page" and the menu button open the same full-screen panel, `V3 / menu-panel`, with three groups: the section links, the blog (latest posts and "All posts") and a contact band along the bottom. While it is open, "Close" takes the place of "Let's talk" from `lg` up, and the X takes the place of the menu icon below, at the same size, so nothing in the header moves. See `components/Header` and `components/MenuPanel`.
 
 ## Hero (saffron)
-`V2 / hero-block`. Padding 24 top at every breakpoint (`space-6`), 80 bottom (64 on phones). Text column, top to bottom: availability `pill` (ink fill, mint text, saffron dot 10px; "Open to freelance, contract and full-time work"), tagline "Hello, I'm Joan López. Senior web developer." (Familjen Grotesk 20/1.25 bold, `font.size.text-xl`), `h1` (Familjen Grotesk bold, line height 0.9: `font.size.hero` 80 at xl, `hero-md` 72 from 640 (`sm`) up to xl, `hero-base` 56 below 640, with `font.tracking.hero`, `hero-md` and `hero-base`), `role` "with WordPress, WooCommerce, Laravel and Statamic." (24/1.25 bold), `lead` (`body-lg`, 18/1.5), then two square buttons: "Tell me about your project" (primary ink) and "Download my CV" (outline ink). Column gap 20 in Penpot. The site trims text boxes to cap height and baseline (`text-box: trim-both cap alphabetic`) and Penpot cannot, so Penpot gaps are slightly smaller than the CSS gaps to look the same (20 here for `gap-8`). At xl: column 464, 32 gap, and the blacksmith woodcut filling the rest (656 wide), as tall as the column and cropped to cover. The `h1` reads "I forge" plus an animated two-line sentence; see the HeroBlock README and the board `spec / hero claim animation`.
+Headline, role, lead, two buttons and one line of availability on the left; the blacksmith woodcut on the right from `md`. The headline and the woodcut start on the same line, 48 below the header (32 on phones).
 
-## Facts stripe (navy, below the hero)
-`V2 / facts-block`. Full-width navy block (`surface.stack`), padding 40 top and bottom, same container. Two `figure`s (number and label) then three `fact`s (Core stack, Based in, Languages), all top-aligned. At xl one row, gap 48, widths 159, 179, 234, 156, 234 (grid `max-content max-content 3fr 2fr 3fr`).
+| | 2xl | xl | lg | md | base |
+| --- | --- | --- | --- | --- | --- |
+| Headline | 96 (`h1`) | 96 (`h1`) | 72 (`hero-md`) | 72 (`hero-md`) | 56 (`hero-base`) |
+| Text column | 592 | 520 | 520 | 384 | 326 |
+| Woodcut | 635, whole | 656 | 432 | 312 | none |
+| Buttons | in a row | in a row | in a row | stacked | stacked, full width |
 
-## Services (mint block)
-Eyebrow "Services", `h2` "How I can help", then six service cards in two rows of three, gap 24 (3 columns of 368). Card: padding 32, height of the tallest card in the row, vertical gap 16, `radius-48` (48) on the top-right and bottom-left corners only. Titles are one line each (`h3-service`): WordPress, Laravel and Statamic, Migrations, Performance, APIs and integrations, Maintenance and support. Fills in a diagonal rotation so equal colours never touch: saffron, coral, teal / teal, saffron, coral. Description in `body-lg` (18px, line height 1.5). Text ink; mint on teal.
+From `md` to `xl` the woodcut runs off the right edge of the screen; at `2xl` it ends at the container and shows whole. The headline is animated: see `components/HeroBlock`.
 
-## Quote (coral block)
-One quote taken from a recommendation: `quote-big` (36, weight 400), navy, max 896px wide, with two large decorative quotation marks behind it (SVG icon `assets/icons/quote-mark.svg`, 288 wide, mint at 30% opacity: opening at the top left, the same mark rotated 180 degrees at the bottom right, cropped by the block edge) and the author underneath (name 18 regular, role 14, 16px gap). The text block is centred in the container. Padding 80 top and bottom.
+## Facts (navy)
+Two `figure`s and three `fact`s, top-aligned. One row at `2xl` and `xl` (gap 48), three columns at `lg`, two at `md` and `base` (gap 24 across, 32 down).
 
-## Selected work (teal block)
-`V2 / work-block`. `section-header` ("Selected work", "Things I've built"), 48 below it two `work-card-featured` (gap 24: Zone Soft, saffron; 8Belts, coral; `row` and `row-reversed` at xl and lg, `stacked` at md and base), 24 below four primary `work-card`s (two columns, gap 24; one on base), then 48 below "More work" (Familjen Grotesk 30/1.25 bold, mint), 16 below three secondary cards (three columns at xl and lg, two at md, one at base). `work-card` and `work-card-featured` hold content only: each instance sits in a wrapper board owned by the block, which sets the width and the row height (the card fills it): `card` (mint fill `color.mint`, `radius-48` on top-right and bottom-left, padding 32 `space-8`), `outline card` (1.5px mint inner border `border.thin`, same radius and padding) and `featured card` (mint fill, same radius, clips its content, no padding: the two panels keep their own 32 padding and the result panel keeps its saffron or coral fill). Padding 80 (64 base), coral Section arrow. Card widths 564 (xl), 468 (lg), 340 (md), 326 (base).
+## Services (mint)
+"How I can help" and six `service-card`s, gap 24: three columns from `lg`, two at `md`. Fills: saffron, coral, teal / teal, saffron, coral, so equal colours never touch in three columns. Phones: a slider of two rows and three columns.
 
-## Recommendations (saffron block)
-Eyebrow, `h2` "What people say about me". Featured quote: navy fill, mint text, `quote-big`, `radius-28`, padding 48. Under it four white cards (two columns, gap 24, `radius-28`, padding 32): quote first, then the author pinned to the bottom (50px round photo centred vertically against the name and role, name `lead` at weight 600 with the 12px `icon-external-link` linking to LinkedIn, role 14px, 8px between photo and text). Bottom right: link "Read them all on LinkedIn" with the same icon (`button` weight 600, navy).
+## Quote (coral)
+One quote taken from a recommendation, with two large decorative quotation marks behind it. Text column 896 at `2xl` and `xl`, 768 at `lg`, 640 at `md`, 326 on phones. The author's name and role are on separate lines.
 
-## How I work (coral block)
-`V2 / how-block`. `section-header` ("My process", "How I work"), 22 below it four `step`s (the digits read 48 below the header): xl one row of 258 (gap 40), lg one row of 210 (gap 40), md 2 x 2 of 336 (gap 32 across, 40 down), base stacked (gap 32). Steps are "Listen and learn", "Plan and propose", "Build and verify", "Launch and support", with the number in the step, not the title. Then, 64 below, at xl and lg the workshop engraving (304 x 464, `workshop image`, contained, vertically centred) and, 48 to its right, the four `principle`s in one column (gap 32, at most 666 wide; 608 at lg), vertically centred. The four principles are: I own the technical side end to end; I build for real use; Tests and static analysis in the pipeline; AI is part of my daily workflow (copy in the HowBlock README). The step number is `font.size.step-number` (176). The animation is described in the HowBlock README and the board `spec / how step animation`.
+## Work (teal)
+"Things I've built". 48 below the title, two `work-card-featured` (gap 24): Zone Soft on saffron, 8Belts on coral, side by side panels from `lg` (mirrored in the second card) and stacked below. 24 below, four primary `work-card`s in two columns. 48 below, "More work", and 16 below it three secondary cards: three columns from `lg`, two at `md`. On phones the primary and the secondary cards are two sliders.
 
-## Experience (mint block)
-Eyebrow "Experience", `h2` "25+ years building for the web". Rows drawn as a git log (see Job row): continuous 2px line, nodes and ticks aligned to the date pill centre, date column 176px (date pills fill it on purpose). Timeular row: "Co-owned the company website, payments infrastructure and services integration in a 2-person engineering team."
+In every card the space between text and chips is never smaller than the space between heading and text (24 in the featured cards from `lg`, 16 everywhere else). The chips stay at the bottom, 32 from the edge, and the cards of a row take the height of the tallest one in that row.
 
-## Stack (navy block)
-Eyebrow "Tech stack" in saffron, `h2` "Tools I work with", auto-fit columns of 320px, gap 40 both ways. Group label: `label` saffron. Chips: 1.5px mint outline, `pill`. Core groups (CMS, Backend): saffron fill, navy text, weight 600. The reference is the live site (https://lojopez.dev/en), not the regrouped Stack in the prototype's index.html: groups CMS, Backend, Databases, Architecture and testing, Code quality, Performance, Infrastructure, Dev tools, Project management, AI. Every chip is as wide as its label plus padding and never clips; pill instances have no fixed width.
+## Recommendations (saffron)
+"What people say about me". The featured quote in a navy box, then four white boxes in two columns (gap 24), all with `radius-28`. The author stays at the bottom of the box. "Read them all on LinkedIn" at the bottom right. On phones the four boxes are a slider.
 
-## Contact (teal block)
-Eyebrow directly over "Let's talk about what you're building." (no gap, as in the other blocks; the title is 620 wide at xl and 496 at md, so it wraps after "what"), then the address in `mail` (Figtree 400) saffron, two buttons (Email me: saffron fill; LinkedIn: mint outline), one line of text below. Background (desktop and tablet): low-contrast engraving, dark line on transparent, behind the text, anchored to the right edge of the container (at xl, 64px short of the block edge), not past it; hidden on phones.
+## How I work (coral)
+Four `step`s: one row at `2xl` (290 each), `xl` (258) and `lg` (210) with gap 40, two by two at `md` (336, gap 32 across and 40 down), stacked on phones (gap 32). 64 below, the workshop engraving (304 x 464, from `lg`) and, 48 to its right, the four `principle`s (gap 32). The step animation is described in `components/HowBlock`.
+
+## Experience (mint)
+"25+ years building for the web". `job-row`s drawn as a git log, newest first: a continuous 2px line, a node per job and a 176px date column. On phones it is a horizontal timeline: jobs as wide as the container (326), gap 20.
+
+## Stack (navy)
+"Tools I work with". Ten groups of chips: three columns from `lg` (gap 40), two at `md` (gap 24 across, 32 down), stacked on phones (gap 32). Core groups (CMS, Backend) have saffron chips; the rest a mint outline.
+
+## Contact (teal)
+"Let's talk about what you're building.", the address in `mail`, two buttons and one line of text, over a low-contrast engraving that is hidden on phones. The title is 620 wide at `2xl` and `xl` and 496 at `lg` and `md`, so it wraps after "what". Buttons stack on phones.
 
 ## Footer (ink)
-Padding 32 top and bottom, two rows 32px apart. Top row (space-between): on the left the eight site links as two columns of four (Home, Services, Work, Recommendations | Process, Experience, Stack, Contact), 8px between links and 48px between columns; on the right a column of three links, 8px apart: LinkedIn, GitHub and, last, Download my CV (LinkedIn and GitHub are followed by `icon-external-link`, 8px after the text, in the text colour). Bottom row (space-between, 8px padding top and bottom, aligned to the end): Legal notice, Privacy and Cookies on the left, separated by a bullet (`•`, 16px) with 12px on each side, and the copyright (14px, regular) on the right.
+Two rows, 32 apart. On top, the site links on the left (the eight sections and Blog, two columns) and LinkedIn, GitHub and Download my CV on the right; below, the legal links and the copyright. On phones everything stacks.
 
-## Phone (390px, `base`)
-Same blocks in the same order, one column, built on `Home V2 / base 390`. Side padding 32 (container 326), block vertical padding 64 (`space-16`), same `surface.*` fills, arrow centred (96 x 40 stays). Only the Display styles shrink (see "Display mobile" in `tokens.json`; tokens `font.size.*-base` and `font.tracking.*-base`): hero 60, h2 36, mail 30, quote-big 24; every other style keeps its desktop size.
+## Block heights
+Penpot, in px, with the English copy. The site can differ by a few px, because Penpot rounds text heights.
 
-- **Header:** "ES / EN" (`nav-lang`) on the left, `menu-button` on the right, no nav links and no brand name (the name is in the hero title). The open menu is the `menu-open` component (variants `Breakpoint` md, base; main on "02 v1. Home", unchanged from V1, linked copies `Menu / md 768 (open)` and `Menu / base 390 (open)` next to the boards on "05 v2. Home"): saffron panel, same header with `menu-button-close` on the right, then the eight links in `h3-service` (24 gap).
-- **Hero:** no image. Availability pill full width with shorter copy, "Open to freelance and full-time work" (keep it as a separate short string for i18n), tagline, `h1` at 56 (`hero-base`), role, lead, then the two buttons stacked at full width (gap 16, label centred). Column 326, 737 tall.
-- **Facts:** two columns of 151, gap 24 across and 32 down. Items have auto height, never a fixed one. 501 tall.
-- **Cards:** every card is 326 wide. Services: slider of two rows and three columns, gap 20 across and 24 down, `slider-dots` 16 below (756 tall). Work: two stacked featured cards (gap 24), then a slider with the four primary cards, "More work" and a slider with the three secondary cards (2480 tall). Recommendations: the featured card, then a slider with the four regular cards, card padding 24, with the author photo (1322 tall). Sliders have gap 20, so 12px of the next card shows, cards of one height and `slider-dots` 16 below. The tracks overflow the container and the block clips them. Chips wrap. Between 390 and 768 there is no frame: two columns from 620 for services, two cards from 680 for the rest (`components/SliderDots/README.md`).
-- **Quote block:** decorative marks 128 wide in the corners, text left-aligned; author and role on separate lines (no leading dot).
-- **How I work:** four steps stacked (gap 32), then the four principles stacked at full width 326 (gap 32); no workshop image. 1999 tall.
-- **Experience:** horizontal timeline (`V2 / job-row`): jobs of 293 (90% of the container), gap 32, left snap, newest first; a 2px line with the nodes over the centre of each date pill; `slider-dots` 16 below. Two jobs in view from 680. 635 tall.
-- **Stack:** groups stacked, chips wrap.
-- **Contact:** title (h2 mobile) and address (mail mobile) stacked, buttons stacked at full width, text below. No background engraving on phones.
-- **Footer:** one column, 32px apart, side padding 32. The two columns of site links sit side by side, then the column of LinkedIn, GitHub and Download my CV, then the legal links (16px on each side of the bullet), then the copyright. 409px tall.
+| Block | 2xl | xl | lg | md | base |
+| --- | --- | --- | --- | --- | --- |
+| `header` | 73 | 73 | 73 | 73 | 73 |
+| `hero-block` | 631 | 661 | 604 | 695 | 679 |
+| `facts-block` | 171 | 171 | 265 | 388 | 490 |
+| `services-block` | 647 | 701 | 746 | 931 | 731 |
+| `quote-block` | 320 | 320 | 306 | 344 | 318 |
+| `work-block` | 1877 | 1935 | 2136 | 2763 | 2433 |
+| `recommendations-block` | 1355 | 1382 | 1419 | 1678 | 1292 |
+| `how-block` | 1020 | 1047 | 1092 | 1271 | 1978 |
+| `experience-block` | 954 | 1008 | 996 | 1104 | 609 |
+| `stack-block` | 726 | 760 | 816 | 849 | 1430 |
+| `contact-block` | 498 | 498 | 450 | 450 | 440 |
+| `footer` | 280 | 280 | 280 | 280 | 433 |
 
-## Tablet (768px, `md`)
-Same blocks in the same order, built on `Home V2 / md 768` (open menu: the `menu-open` md copy, `Menu / md 768 (open)`). Side padding 32 (container 704), block padding 80, same `surface.*` fills, arrow centred. Display styles use `Display tablet` (tokens `font.size.*-md` and `font.tracking.*-md`: hero 72, h2 48, mail 48, quote-big 30); everything else keeps its desktop size.
+## Text sizes per breakpoint
+Only the Display styles change size (tokens `font.size.*` and `font.tracking.*`); everything else keeps one size. `h2` is 60 at `2xl` and `xl`, 48 at `lg` and `md`, 36 on phones. `mail` is 72, 48 and 30, `quote-big` 36, 30 and 24, at the same steps. The figure number is 72, and 60 on phones; the featured result is 48, and 36 at `md` and on phones. See `text-styles.md`.
 
-- **Header:** same as phone: "ES / EN" left, `menu-button` right; the eight links only appear from `lg` (1024px).
-- **Hero:** no image (as on phone). One text column 560 wide, centred in the container, `h1` at 72 (`hero-md`), buttons side by side (gap 16). 619 tall.
-- **Facts:** two columns of 340, gap 24 across and 32 down. Items have auto height, never a fixed one. 388 tall.
-- **Cards:** two columns of 340 (gap 24) for services (rows 206, 206 and 188 high) and recommendations. Work: stacked featured cards, four primary cards in two columns of 340 and three secondary cards in two columns (2 + 1); 2818 tall. Cards in a row share the height of the tallest, and the author line stays pinned to the bottom of recommendation cards. The author photo shows here too; recommendations are 1708 tall.
-- **Quote block:** decorative marks 192 wide in the corners, 40px from the side (same as desktop), text 30 light in a 640px column centred in the block.
-- **How I work:** the steps in a 2 x 2 grid (336 each, gap 32 across, 40 down), then the four principles in one centred column (666), no workshop image. 1292 tall.
-- **Experience:** git log as on desktop with the 176px date column, text column 432.
-- **Stack:** two columns of 340.
-- **Contact:** title (h2 tablet) and address (mail tablet) stacked, buttons side by side. The title is 496 wide. The background engraving keeps its desktop position, anchored to the right edge of the block (the container is full width here).
-- **Footer:** the same two rows as on desktop, in 640px (side padding 64): site links on the left, LinkedIn, GitHub and Download my CV on the right; legal links and copyright below. 256px tall.
-
-## Laptop (1024px, `lg`)
-Every block has an `lg` variant, built on `Home V2 / lg 1024`. Container 960, side padding 32, block padding 80, same `surface.*` fills, arrow centred. `section-header` uses its `md` variant (title 48) inside lg blocks; the hero `h1` uses `hero-md` (72).
-
-- **Header:** same as xl (eight nav links on the left, `nav-lang` on the right) in the 960 container. The links appear from here; below lg the menu button replaces them.
-- **Hero:** column 464 and the woodcut 464 wide, cropped. 646 tall.
-- **Facts:** three columns of 304 (gap 24 across, 32 down). 266 tall.
-- **Services:** three columns of 304 (gap 24); cards in a row share the tallest height (rows 245 and 221). 767 tall.
-- **Quote block:** md text sizes (quote 30, `quote-big` md), text column 768 centred, quotation marks 224 wide, 40px from the sides and 12px outside the top and bottom edges. 285 tall.
-- **Work:** featured cards in row layouts (heights 277 and 257), primary cards 468 wide, secondary cards in three columns of 304. 2187 tall.
-- **Recommendations:** featured card with md text sizes and padding 32; four cards in two columns of 468 (rows 424 and 316). About 1431 tall.
-- **How I work:** steps in one row of 210 (gap 40); workshop engraving and principles (608 wide) side by side. 1113 tall.
-- **Experience:** the xl layout in 960. About 1017 tall.
-- **Stack:** groups in three columns of 293 (gap 40). 827 tall.
-- **Contact:** md title and address sizes (`h2` md 48, `mail` md 48), heading 496 wide, engraving placed as at xl. 469 tall.
-- **Footer:** the xl layout with 32px side padding (960 content). 256 tall.
+## Between the frames
+There is no frame between 390 and 768. The headline grows to 72 at 640 (`sm`) and keeps that size up to `xl`; `h2` stays at 36 up to 768. Below 768 services, both sets of work cards, recommendations and experience are sliders, with two columns from 620 for services and from 680 for the rest: see `components/SliderDots`.
